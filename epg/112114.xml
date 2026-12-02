@@ -17220,6 +17220,9 @@
 	<programme channel="咪咕综合体育" start="20261202123000 +0800" stop="20261202131500 +0800">
 		<title lang="zh">英超精华-26/27赛季英超第8轮</title>
 	</programme>
+	<programme channel="咪咕综合体育" start="20261202132000 +0800" stop="20261202150000 +0800">
+		<title lang="zh">英超赛场-26/27赛季 英超 第11轮 纽卡斯尔联-阿森纳</title>
+	</programme>
 	<channel id="咪咕足球">
 		<display-name lang="zh">咪咕足球</display-name>
 	</channel>
@@ -56718,6 +56721,9 @@
 	<programme channel="newtv超级综艺" start="20261202104600 +0800" stop="20261202134500 +0800">
 		<title lang="zh">中国唱将</title>
 	</programme>
+	<programme channel="newtv超级综艺" start="20261202134500 +0800" stop="20261202144500 +0800">
+		<title lang="zh">跟着春晚游中国</title>
+	</programme>
 	<channel id="newtv超级体育">
 		<display-name lang="zh">NEWTV超级体育</display-name>
 	</channel>
@@ -56793,6 +56799,9 @@
 	<programme channel="newtv超级电影" start="20261202114100 +0800" stop="20261202131800 +0800">
 		<title lang="zh">特种兵归来之绝地营救</title>
 	</programme>
+	<programme channel="newtv超级电影" start="20261202131800 +0800" stop="20261202150600 +0800">
+		<title lang="zh">开罗宣言</title>
+	</programme>
 	<channel id="newtv超级电视剧">
 		<display-name lang="zh">NEWTV超级电视剧</display-name>
 	</channel>
@@ -56849,6 +56858,9 @@
 	</programme>
 	<programme channel="newtv超级电视剧" start="20261202130300 +0800" stop="20261202134700 +0800">
 		<title lang="zh">22_骄阳似我</title>
+	</programme>
+	<programme channel="newtv超级电视剧" start="20261202134700 +0800" stop="20261202143400 +0800">
+		<title lang="zh">23_骄阳似我</title>
 	</programme>
 	<channel id="newtv精品大剧">
 		<display-name lang="zh">NEWTV精品大剧</display-name>
@@ -57458,6 +57470,9 @@
 	</programme>
 	<programme channel="newtv金牌综艺" start="20261202124800 +0800" stop="20261202133300 +0800">
 		<title lang="zh">02_特别行动</title>
+	</programme>
+	<programme channel="newtv金牌综艺" start="20261202133300 +0800" stop="20261202140300 +0800">
+		<title lang="zh">徽封贡酒好物推荐</title>
 	</programme>
 	<channel id="newtv精品体育">
 		<display-name lang="zh">NEWTV精品体育</display-name>
