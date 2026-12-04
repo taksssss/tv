@@ -132,18 +132,19 @@ jobs:
             fi
 
             # XML 格式检查
-            XML_ERROR=$(xmllint --noout --nonet "$xml_tmp" 2>&1)
-            XML_STATUS=$?
-
-            if [ "$XML_STATUS" -ne 0 ]; then
-              ERROR_MSG=$(printf '%s\n' "$XML_ERROR" | head -n 2 | tr '\n' ' ')
-              [ -n "$ERROR_MSG" ] || ERROR_MSG="XML 格式解析失败"
-              ERROR_MSG=${ERROR_MSG:0:250}
-
-              echo "XML 无效：$filename（$ERROR_MSG）"
-              FAILED_FILES="$FAILED_FILES\n$filename（XML 解析失败：$ERROR_MSG）"
-              rm -f "$xml_tmp"
-              continue
+            if XML_ERROR=$(xmllint --noout --nonet "$xml_tmp" 2>&1); then
+                echo "XML 格式检查通过：$filename"
+            else
+                XML_STATUS=$?
+            
+                ERROR_MSG=$(printf '%s\n' "$XML_ERROR" | head -n 2 | tr '\n' ' ')
+                [ -n "$ERROR_MSG" ] || ERROR_MSG="XML 格式解析失败"
+                ERROR_MSG=${ERROR_MSG:0:250}
+            
+                echo "XML 无效：$filename（错误代码 $XML_STATUS：$ERROR_MSG）"
+                FAILED_FILES="$FAILED_FILES\n$filename（XML 解析失败：$ERROR_MSG）"
+                rm -f "$xml_tmp"
+                continue
             fi
 
             # 检查 XML 根节点
