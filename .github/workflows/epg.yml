@@ -123,19 +123,49 @@ jobs:
               sed -i 's/+0000/+0800/g' "$xml_tmp"
             fi
 
-            if [ "$filename" = "epgpw_hk.xml" ]; then
-              cleaned_tmp="$xml_tmp.cleaned"
-              if ! LC_ALL=C tr '\000-\010\013\014\016-\037' ' ' < "$xml_tmp" > "$cleaned_tmp"; then
-                echo "XML 处理失败：$filename（控制字符替换失败）"
-                FAILED_FILES="$FAILED_FILES\n$filename（控制字符替换失败）"
-                rm -f "$xml_tmp" "$cleaned_tmp"
-                continue
-              fi
-              if ! cmp -s "$xml_tmp" "$cleaned_tmp"; then
-                echo "已替换 $filename 中 XML 1.0 禁止的控制字符"
-              fi
-              mv "$cleaned_tmp" "$xml_tmp"
+            cleaned_tmp="$xml_tmp.cleaned"
+            if ! python3 - "$xml_tmp" "$cleaned_tmp" <<'PY'
+          import codecs
+          import re
+          import sys
+
+          source, target = sys.argv[1:]
+          with open(source, "rb") as f:
+              header = f.read(4096)
+
+          if header.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
+              encoding = "utf-32"
+          elif header.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+              encoding = "utf-16"
+          elif header.startswith(codecs.BOM_UTF8):
+              encoding = "utf-8-sig"
+          elif header[:4] == b"\x00\x00\x00<":
+              encoding = "utf-32-be"
+          elif header[:4] == b"<\x00\x00\x00":
+              encoding = "utf-32-le"
+          elif header[:2] == b"\x00<":
+              encoding = "utf-16-be"
+          elif header[:2] == b"<\x00":
+              encoding = "utf-16-le"
+          else:
+              declaration = re.match(rb'<\?xml\s+[^?]*encoding\s*=\s*["\']([^"\']+)["\']', header)
+              encoding = declaration.group(1).decode("ascii") if declaration else "utf-8"
+
+          forbidden = dict.fromkeys((*range(9), 11, 12, *range(14, 32)), " ")
+          with open(source, encoding=encoding, newline="") as src, open(target, "w", encoding=encoding, newline="") as dst:
+              while chunk := src.read(65536):
+                  dst.write(chunk.translate(forbidden))
+          PY
+            then
+              echo "XML 处理失败：$filename（控制字符替换失败）"
+              FAILED_FILES="$FAILED_FILES\n$filename（控制字符替换失败）"
+              rm -f "$xml_tmp" "$cleaned_tmp"
+              continue
             fi
+            if ! cmp -s "$xml_tmp" "$cleaned_tmp"; then
+              echo "已替换 $filename 中 XML 1.0 禁止的控制字符"
+            fi
+            mv "$cleaned_tmp" "$xml_tmp"
 
             # 检查是否为 HTML 错误页面
             if head -c 4096 "$xml_tmp" | grep -Eiq '<!DOCTYPE[[:space:]]+html|<html([[:space:]>])'; then
