@@ -23193,11 +23193,17 @@
 	<programme channel="newtv超级综艺" start="20261207003300 +0800" stop="20261207011800 +0800">
 		<title lang="zh">19_照亮你</title>
 	</programme>
+	<programme channel="newtv超级综艺" start="20261207011800 +0800" stop="20261207020400 +0800">
+		<title lang="zh">20_照亮你</title>
+	</programme>
 	<channel id="newtv超级体育">
 		<display-name lang="zh">NEWTV超级体育</display-name>
 	</channel>
 	<programme channel="newtv超级体育" start="20261207000500 +0800" stop="20261207010600 +0800">
 		<title lang="zh">2026年世界摔跤锦标赛-2</title>
+	</programme>
+	<programme channel="newtv超级体育" start="20261207010600 +0800" stop="20261207023600 +0800">
+		<title lang="zh">2026/2027德国足球甲级联赛-第9轮（多特蒙德—埃尔沃斯贝格）（4K）</title>
 	</programme>
 	<channel id="newtv超级电影">
 		<display-name lang="zh">NEWTV超级电影</display-name>
@@ -23210,6 +23216,9 @@
 	</channel>
 	<programme channel="newtv超级电视剧" start="20261207002100 +0800" stop="20261207010700 +0800">
 		<title lang="zh">50_安家</title>
+	</programme>
+	<programme channel="newtv超级电视剧" start="20261207010700 +0800" stop="20261207015400 +0800">
+		<title lang="zh">51_安家</title>
 	</programme>
 	<channel id="newtv精品大剧">
 		<display-name lang="zh">NEWTV精品大剧</display-name>
