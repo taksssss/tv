@@ -123,6 +123,20 @@ jobs:
               sed -i 's/+0000/+0800/g' "$xml_tmp"
             fi
 
+            if [ "$filename" = "epgpw_hk.xml" ]; then
+              cleaned_tmp="$xml_tmp.cleaned"
+              if ! LC_ALL=C tr '\000-\010\013\014\016-\037' ' ' < "$xml_tmp" > "$cleaned_tmp"; then
+                echo "XML 处理失败：$filename（控制字符替换失败）"
+                FAILED_FILES="$FAILED_FILES\n$filename（控制字符替换失败）"
+                rm -f "$xml_tmp" "$cleaned_tmp"
+                continue
+              fi
+              if ! cmp -s "$xml_tmp" "$cleaned_tmp"; then
+                echo "已替换 $filename 中 XML 1.0 禁止的控制字符"
+              fi
+              mv "$cleaned_tmp" "$xml_tmp"
+            fi
+
             # 检查是否为 HTML 错误页面
             if head -c 4096 "$xml_tmp" | grep -Eiq '<!DOCTYPE[[:space:]]+html|<html([[:space:]>])'; then
               echo "XML 无效：$filename（服务器返回 HTML 页面）"
